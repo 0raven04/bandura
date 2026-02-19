@@ -1,0 +1,103 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<section class="hero">
+    <div class="hero-content">
+        <h1>Bandura</h1>
+        <p>Indie / Rock</p>
+        <a href="#music" class="btn">Escuchar Ahora</a>
+    </div>
+</section>
+
+<section class="members">
+    <h2>Colaboradores</h2>
+    <div class="members-grid">
+        {% for member in members %}
+        <div class="member-card">
+            <div class="member-image-wrapper">
+                {% if member.image %}
+                <img src="{{ member.image.url }}" alt="{{ member.name }}">
+                {% else %}
+                <div class="placeholder-img"></div>
+                {% endif %}
+                <!-- Side Panel -->
+                <div class="member-side-panel">
+                    <div class="side-panel-content">
+                        <h4>{{ member.name }}</h4>
+                        <p class="panel-role">{{ member.role }}</p>
+                        <p class="panel-bio">{{ member.bio|truncatewords:20 }}</p>
+                        <div class="member-socials">
+                            {% if member.instagram %}
+                            <a href="{{ member.instagram }}" target="_blank"><i class="fab fa-instagram"></i></a>
+                            {% endif %}
+                            {% if member.youtube %}
+                            <a href="{{ member.youtube }}" target="_blank"><i class="fab fa-youtube"></i></a>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <h3>{{ member.name }}</h3>
+            <p class="role">{{ member.role }}</p>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+
+<section id="music" class="music-section">
+    <h2>Música</h2>
+    {% if songs %}
+    {% with song=songs.0 %}
+    <div class="song-container">
+        <h3>{{ song.title }}</h3>
+        {% if song.cover_image %}
+        <img src="{{ song.cover_image.url }}" alt="{{ song.title }} Cover" class="song-cover">
+        {% else %}
+        <div class="placeholder-cover"></div>
+        {% endif %}
+
+        <div class="platform-links-row">
+            {% for link in song.links.all %}
+            <a href="{{ link.url }}" target="_blank" class="platform-icon-link" title="{{ link.platform_name }}">
+                {% if link.icon_class %}
+                <i class="{{ link.icon_class }}"></i>
+                {% else %}
+                <i class="fas fa-music"></i>
+                {% endif %}
+            </a>
+            {% endfor %}
+        </div>
+    </div>
+    {% endwith %}
+    {% else %}
+    <p>Próximamente nueva música.</p>
+    {% endif %}
+</section>
+
+<section id="merch" class="merch-section">
+    <h2>Merch Oficial</h2>
+    <div class="carousel-container">
+        <button class="carousel-btn prev" onclick="moveCarousel(-1)">&#10094;</button>
+        <div class="carousel-track-container">
+            <ul class="carousel-track">
+                {% for product in products %}
+                <li class="carousel-slide">
+                    <div class="product-card">
+                        {% if product.image %}
+                        <img src="{{ product.image.url }}" alt="{{ product.name }}">
+                        {% else %}
+                        <div class="placeholder-img"></div>
+                        {% endif %}
+                        <h3>{{ product.name }}</h3>
+                        <p class="price">${{ product.price }}</p>
+                        <a href="#" class="btn-small">Ver Detalles</a>
+                    </div>
+                </li>
+                {% endfor %}
+            </ul>
+        </div>
+        <button class="carousel-btn next" onclick="moveCarousel(1)">&#10095;</button>
+    </div>
+</section>
+{% endblock %}
